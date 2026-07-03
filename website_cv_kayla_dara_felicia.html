@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kayla Dara Felicia - Personal CV & Portfolio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#fff1f2',
+                            100: '#ffe4e6',
+                            200: '#fecdd3',
+                            500: '#f43f5e', // Vibrant rose-red
+                            600: '#e11d48', // Strong red accent from user profile picture
+                            700: '#be123c',
+                            900: '#4c0519',
+                        },
+                        darkBg: '#0b0f19',
+                        darkCard: '#161d30',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Smooth scale and transition animations */
+        .transition-all-300 {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .skill-badge:hover {
+            transform: translateY(-3px);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #334155;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #e11d48;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 dark:bg-darkBg text-slate-800 dark:text-slate-100 font-sans transition-colors duration-300">
+
+    <!-- Navigation Bar -->
+    <header class="fixed top-0 left-0 w-full z-50 bg-white/80 dark:bg-darkBg/80 backdrop-blur-md border-b border-slate-200/50 dark:border-slate-800/50 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo/Name -->
+                <div class="flex-shrink-0">
+                    <a href="#home" class="group flex items-center gap-2">
+                        <span class="w-10 h-10 rounded-full bg-gradient-to-tr from-brand-600 to-rose-400 flex items-center justify-center text-white font-extrabold text-lg shadow-md shadow-brand-500/20 group-hover:scale-105 transition-transform">K</span>
+                        <span class="font-bold text-xl tracking-tight bg-gradient-to-r from-slate-900 to-brand-600 dark:from-white dark:to-brand-500 bg-clip-text text-transparent">Kayla Dara</span>
+                    </a>
+                </div>
+
+                <!-- Desktop Nav Links -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="nav-link text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-500 transition-colors">Beranda</a>
+                    <a href="#tentang" class="nav-link text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-500 transition-colors">Tentang Saya</a>
+                    <a href="#pendidikan" class="nav-link text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-500 transition-colors">Riwayat</a>
+                    <a href="#keahlian" class="nav-link text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-500 transition-colors">Keahlian</a>
+                    <a href="#download-cv" class="nav-link text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-500 transition-colors">Unduh CV</a>
+                    <a href="#kontak" class="nav-link text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-500 transition-colors">Kontak</a>
+                </nav>
+
+                <!-- Utilities (Dark Mode Toggle & Call To Action) -->
+                <div class="hidden md:flex items-center gap-4">
+                    <!-- Light/Dark Switch -->
+                    <button id="themeToggleBtn" aria-label="Toggle Theme" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-500 transition-all-300">
+                        <i id="themeIcon" class="fas fa-moon text-lg"></i>
+                    </button>
+                    <!-- CTA Button -->
+                    <a href="cv kayla.pdf" download="CV_Kayla_Dara_Felicia.pdf" class="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-white font-semibold rounded-xl text-sm transition-all-300 flex items-center gap-2">
+                        <i class="fas fa-download text-xs"></i> CV PDF
+                    </a>
+                    <a href="#kontak" class="px-5 py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-xl text-sm transition-all-300 shadow-lg shadow-brand-600/20 hover:shadow-brand-600/40 hover:-translate-y-0.5">
+                        Hubungi Saya <i class="fas fa-arrow-right ml-2 text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button & Theme Switch -->
+                <div class="flex items-center gap-3 md:hidden">
+                    <button id="themeToggleBtnMobile" aria-label="Toggle Theme Mobile" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                        <i id="themeIconMobile" class="fas fa-moon"></i>
+                    </button>
+                    <button id="mobileMenuBtn" aria-label="Open Menu" class="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 focus:outline-none">
+                        <i class="fas fa-bars text-xl" id="menuIcon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-darkBg transition-all duration-300">
+            <div class="px-4 pt-3 pb-6 space-y-3">
+                <a href="#home" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-base font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800">Beranda</a>
+                <a href="#tentang" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-base font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800">Tentang Saya</a>
+                <a href="#pendidikan" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-base font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800">Riwayat</a>
+                <a href="#keahlian" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-base font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800">Keahlian</a>
+                <a href="#download-cv" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-base font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800">Unduh CV</a>
+                <a href="#kontak" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-base font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800">Kontak</a>
+                <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-col gap-2">
+                    <a href="cv kayla.pdf" download="CV_Kayla_Dara_Felicia.pdf" class="w-full flex justify-center items-center py-3 bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-white font-semibold rounded-xl text-center gap-2">
+                        <i class="fas fa-file-download"></i> Unduh CV PDF
+                    </a>
+                    <a href="#kontak" class="w-full flex justify-center items-center py-3 bg-brand-600 text-white font-semibold rounded-xl text-center">
+                        Hubungi Saya <i class="fas fa-envelope ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero / Home Section -->
+    <section id="home" class="relative pt-32 pb-20 md:pt-44 md:pb-32 overflow-hidden flex items-center min-h-screen">
+        <!-- Background Elements -->
+        <div class="absolute top-1/4 left-10 w-72 h-72 bg-rose-400/20 dark:bg-rose-500/10 rounded-full filter blur-3xl -z-10 animate-pulse"></div>
+        <div class="absolute bottom-10 right-10 w-96 h-96 bg-brand-500/10 dark:bg-brand-900/10 rounded-full filter blur-3xl -z-10"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                <!-- Text Area (Left) -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left order-2 lg:order-1">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-100 dark:bg-brand-950 text-brand-700 dark:text-brand-300 text-sm font-semibold tracking-wide">
+                        <span class="w-2 h-2 rounded-full bg-brand-600 animate-ping"></span>
+                        Digital Business Graduate
+                    </div>
+                    
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+                        Halo, Saya <br class="hidden sm:inline">
+                        <span class="bg-gradient-to-r from-brand-600 to-rose-500 bg-clip-text text-transparent block sm:inline">
+                            Kayla Dara Felicia
+                        </span>
+                    </h1>
+                    
+                    <p class="text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-medium">
+                        Lulusan tahun 2025 <strong class="text-slate-900 dark:text-white">SMK Negeri 1 Turen</strong> jurusan Bisnis Digital yang berpengalaman dalam strategi pemasaran, analisis pasar, dan pengelolaan media sosial.
+                    </p>
+
+                    <!-- Fast Stats Bar -->
+                    <div class="grid grid-cols-3 gap-4 py-6 border-y border-slate-200/60 dark:border-slate-800/60 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <p class="text-3xl font-extrabold text-brand-600 dark:text-brand-500">2025</p>
+                            <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-1 uppercase tracking-wider">Lulusan SMK</p>
+                        </div>
+                        <div class="border-x border-slate-200 dark:border-slate-800">
+                            <p class="text-3xl font-extrabold text-brand-600 dark:text-brand-500">100%</p>
+                            <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-1 uppercase tracking-wider">Komitmen</p>
+                        </div>
+                        <div>
+                            <p class="text-3xl font-extrabold text-brand-600 dark:text-brand-500">PKL</p>
+                            <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-1 uppercase tracking-wider">Transmart</p>
+                        </div>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#kontak" class="w-full sm:w-auto px-8 py-4 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl text-center shadow-lg shadow-brand-600/30 transition-all-300 hover:-translate-y-1">
+                            Hubungi Sekarang
+                        </a>
+                        <a href="cv kayla.pdf" download="CV_Kayla_Dara_Felicia.pdf" class="w-full sm:w-auto px-8 py-4 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-800 dark:text-white font-bold rounded-xl text-center border border-slate-200 dark:border-slate-700 transition-all-300 hover:-translate-y-1 flex items-center justify-center gap-2">
+                            <i class="fas fa-file-download text-brand-600"></i> Unduh CV PDF
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Profile Card Area (Right) -->
+                <div class="lg:col-span-5 flex justify-center order-1 lg:order-2">
+                    <div class="relative group">
+                        <!-- Premium gradient backdrop shadow -->
+                        <div class="absolute -inset-1 bg-gradient-to-r from-brand-600 to-rose-500 rounded-[2rem] blur opacity-25 group-hover:opacity-40 transition duration-1000 group-hover:duration-200"></div>
+                        
+                        <!-- Background decorative border offset -->
+                        <div class="absolute -bottom-4 -right-4 w-full h-full border-2 border-brand-600/30 dark:border-brand-500/20 rounded-[2rem] -z-10 transition-all duration-300 group-hover:translate-x-1 group-hover:translate-y-1"></div>
+                        
+                        <!-- Main Frame holding kay.jpg -->
+                        <div class="relative w-72 sm:w-80 lg:w-[350px] aspect-[3/4] rounded-[2rem] overflow-hidden border-4 border-white dark:border-slate-900 bg-slate-200 dark:bg-slate-800 shadow-2xl flex items-center justify-center">
+                            <img src="kay.jpg" 
+                                 alt="Kayla Dara Felicia" 
+                                 class="w-full h-full object-cover object-[center_15%] transition-all duration-500 group-hover:scale-105"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/600x800/e11d48/ffffff?text=Kayla+Dara+Felicia';">
+                        </div>
+                        
+                        <!-- Floating Badge / Active Status -->
+                        <div class="absolute -bottom-4 -left-4 bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 px-5 py-3 rounded-2xl shadow-xl flex items-center gap-3 animate-bounce">
+                            <div class="w-8 h-8 rounded-full bg-emerald-500/10 text-emerald-500 flex items-center justify-center">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div>
+                                <p class="text-[10px] uppercase font-bold text-slate-400">Status Aktif</p>
+                                <p class="text-xs font-bold text-slate-800 dark:text-white">Siap Bekerja & Kuliah</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="tentang" class="py-24 bg-white dark:bg-darkCard transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-500 mb-3">Tentang Saya</h2>
+                <p class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">Mengenal Kayla Lebih Dekat</p>
+                <div class="w-16 h-1.5 bg-brand-600 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                <!-- Text Intro -->
+                <div class="lg:col-span-6 space-y-6">
+                    <h3 class="text-2xl font-bold text-slate-900 dark:text-white">Seorang Pengelola Media Sosial & Pemasar Digital Berbakat</h3>
+                    <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Sebagai lulusan Bisnis Digital dari SMK Negeri 1 Turen, saya dididik untuk tanggap menghadapi dinamika pasar di era digital. Keahlian utama saya berfokus pada manajemen media sosial, meramu konten kreatif (copywriting), serta merancang strategi pemasaran online terukur.
+                    </p>
+                    <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Karakter saya dikenal disiplin, pekerja keras, dan memiliki rasa ingin tahu yang tinggi terhadap tren digital terbaru. Berbekal keterampilan komunikasi yang baik, saya juga sangat menikmati bekerja secara tim maupun individu untuk melampaui target yang ditetapkan.
+                    </p>
+                    
+                    <!-- Core Strengths Icons list -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
+                        <div class="flex items-center gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-900/50">
+                            <div class="w-10 h-10 rounded-lg bg-brand-100 dark:bg-brand-950 text-brand-600 dark:text-brand-400 flex items-center justify-center"><i class="fas fa-bullhorn text-lg"></i></div>
+                            <span class="font-bold text-sm text-slate-700 dark:text-slate-300">Pemasaran Strategis</span>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-900/50">
+                            <div class="w-10 h-10 rounded-lg bg-brand-100 dark:bg-brand-950 text-brand-600 dark:text-brand-400 flex items-center justify-center"><i class="fas fa-pen-nib text-lg"></i></div>
+                            <span class="font-bold text-sm text-slate-700 dark:text-slate-300">Kreator Konten & Copy</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Personal Data Formatted Card -->
+                <div class="lg:col-span-6">
+                    <div class="bg-slate-50 dark:bg-slate-900 rounded-3xl p-8 border border-slate-200/50 dark:border-slate-800/50 shadow-sm relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-brand-500/10 rounded-bl-full pointer-events-none"></div>
+                        <h4 class="text-xl font-bold text-slate-900 dark:text-white mb-6 flex items-center gap-3">
+                            <span class="w-2.5 h-6 rounded bg-brand-600"></span> Data Pribadi
+                        </h4>
+                        
+                        <div class="space-y-4">
+                            <!-- Detail Item -->
+                            <div class="flex items-center justify-between py-3 border-b border-slate-200/60 dark:border-slate-800/60">
+                                <span class="text-sm font-semibold text-slate-500 dark:text-slate-400">Tempat Lahir</span>
+                                <span class="text-sm font-bold text-slate-800 dark:text-white">Jakarta</span>
+                            </div>
+                            <!-- Detail Item -->
+                            <div class="flex items-center justify-between py-3 border-b border-slate-200/60 dark:border-slate-800/60">
+                                <span class="text-sm font-semibold text-slate-500 dark:text-slate-400">Tanggal Lahir</span>
+                                <span class="text-sm font-bold text-slate-800 dark:text-white">6 Maret 2007</span>
+                            </div>
+                            <!-- Detail Item -->
+                            <div class="flex items-center justify-between py-3 border-b border-slate-200/60 dark:border-slate-800/60">
+                                <span class="text-sm font-semibold text-slate-500 dark:text-slate-400">Jenis Kelamin</span>
+                                <span class="text-sm font-bold text-slate-800 dark:text-white">Perempuan</span>
+                            </div>
+                            <!-- Detail Item -->
+                            <div class="flex items-center justify-between py-3 border-b border-slate-200/60 dark:border-slate-800/60">
+                                <span class="text-sm font-semibold text-slate-500 dark:text-slate-400">Agama</span>
+                                <span class="text-sm font-bold text-slate-800 dark:text-white">Kristen</span>
+                            </div>
+                            <!-- Detail Item -->
+                            <div class="flex items-center justify-between py-3">
+                                <span class="text-sm font-semibold text-slate-500 dark:text-slate-400">Domisili</span>
+                                <span class="text-sm font-bold text-slate-800 dark:text-white flex items-center gap-2">
+                                    <i class="fas fa-map-marker-alt text-brand-500"></i> Turen, Jawa Timur
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education & Experience Timeline -->
+    <section id="pendidikan" class="py-24 bg-slate-50 dark:bg-darkBg transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-500 mb-3">Rekam Jejak</h2>
+                <p class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">Pendidikan & Pengalaman Kerja</p>
+                <div class="w-16 h-1.5 bg-brand-600 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Education Timeline -->
+                <div class="space-y-8">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-lg shadow-brand-600/20">
+                            <i class="fas fa-graduation-cap text-xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-900 dark:text-white">Riwayat Pendidikan</h3>
+                    </div>
+
+                    <div class="relative border-l-2 border-slate-200 dark:border-slate-800 pl-6 ml-6 space-y-8">
+                        <!-- Education Item 1 -->
+                        <div class="relative">
+                            <!-- Bullet -->
+                            <div class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-brand-600 border-4 border-slate-50 dark:border-darkBg"></div>
+                            <span class="inline-block px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-bold mb-2">2025 - Sekarang</span>
+                            <h4 class="text-lg font-bold text-slate-900 dark:text-white">Universitas Kepanjen</h4>
+                            <p class="text-sm font-semibold text-brand-600 dark:text-brand-500 mb-2">Mahasiswa Aktif</p>
+                            <p class="text-sm text-slate-500 dark:text-slate-400">Melanjutkan jenjang akademis tingkat tinggi untuk memperdalam manajemen bisnis, relasi industri, serta keahlian riset digital strategis.</p>
+                        </div>
+
+                        <!-- Education Item 2 -->
+                        <div class="relative">
+                            <!-- Bullet -->
+                            <div class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-slate-300 dark:bg-slate-700 border-4 border-slate-50 dark:border-darkBg"></div>
+                            <span class="inline-block px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-bold mb-2">2022 - 2025</span>
+                            <h4 class="text-lg font-bold text-slate-900 dark:text-white">SMK Negeri 1 Turen</h4>
+                            <p class="text-sm font-semibold text-brand-600 dark:text-brand-500 mb-2">Jurusan Bisnis Digital</p>
+                            <p class="text-sm text-slate-500 dark:text-slate-400">Mempelajari fundamental pemasaran daring, e-commerce, periklanan, copywriting kreatif, manajemen hubungan pelanggan (CRM), dan administrasi penjualan.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Experience Timeline -->
+                <div class="space-y-8">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-lg shadow-brand-600/20">
+                            <i class="fas fa-briefcase text-xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-900 dark:text-white">Pengalaman Praktek</h3>
+                    </div>
+
+                    <div class="relative border-l-2 border-slate-200 dark:border-slate-800 pl-6 ml-6 space-y-8">
+                        <!-- Experience Item 1 -->
+                        <div class="relative">
+                            <!-- Bullet -->
+                            <div class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-brand-600 border-4 border-slate-50 dark:border-darkBg"></div>
+                            <span class="inline-block px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-bold mb-2">Juli 2024 - Desember 2024</span>
+                            <h4 class="text-lg font-bold text-slate-900 dark:text-white">Kasir - Transmart Malang</h4>
+                            <p class="text-sm font-semibold text-brand-600 dark:text-brand-500 mb-2">Praktek Kerja Lapangan (PKL)</p>
+                            <ul class="text-sm text-slate-500 dark:text-slate-400 space-y-2 list-disc list-inside">
+                                <li>Mengelola transaksi keuangan harian pelanggan secara cermat dan ramah.</li>
+                                <li>Melatih keterampilan komunikasi langsung saat menangani komplain pelanggan.</li>
+                                <li>Membantu inventarisasi stok produk dan rekonsiliasi kas kasir di akhir shift kerja harian.</li>
+                                <li>Menerapkan pelayanan prima (Service Excellence) sesuai standar Transmart Indonesia.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Dashboard Section -->
+    <section id="keahlian" class="py-24 bg-white dark:bg-darkCard transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-500 mb-3">Kompetensi</h2>
+                <p class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">Peta Keahlian & Keterampilan</p>
+                <div class="w-16 h-1.5 bg-brand-600 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <!-- Interaktif Tabs Navigation -->
+            <div class="flex justify-center mb-12">
+                <div class="inline-flex p-1 bg-slate-100 dark:bg-slate-900 rounded-2xl border border-slate-200/50 dark:border-slate-800">
+                    <button onclick="switchTab('hardskills')" id="tab-hardskills" class="tab-btn px-6 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 bg-white dark:bg-slate-800 text-brand-600 dark:text-brand-400 shadow-sm">
+                        Hard Skills
+                    </button>
+                    <button onclick="switchTab('softskills')" id="tab-softskills" class="tab-btn px-6 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200">
+                        Soft Skills
+                    </button>
+                    <button onclick="switchTab('software')" id="tab-software" class="tab-btn px-6 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200">
+                        Software & Tools
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tabs Content -->
+            <!-- 1. Hard Skills Content -->
+            <div id="content-hardskills" class="tab-content transition-all duration-300">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Hard Skill Card 1 -->
+                    <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800/50 hover:shadow-lg transition-all-300">
+                        <div class="w-12 h-12 rounded-xl bg-rose-100 dark:bg-rose-950 text-rose-600 dark:text-rose-400 flex items-center justify-center mb-4 text-xl">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Strategi Digital Marketing</h4>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Menganalisis minat pasar demi memfungsikan funnel iklan yang efektif di berbagai platform marketing.</p>
+                        <div class="w-full bg-slate-200 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+                            <div class="bg-brand-600 h-full rounded-full" style="width: 85%;"></div>
+                        </div>
+                    </div>
+                    <!-- Hard Skill Card 2 -->
+                    <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800/50 hover:shadow-lg transition-all-300">
+                        <div class="w-12 h-12 rounded-xl bg-orange-100 dark:bg-orange-950 text-orange-600 dark:text-orange-400 flex items-center justify-center mb-4 text-xl">
+                            <i class="fas fa-edit"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Copywriting</h4>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Menulis naskah konten promosi yang persuasif, membangkitkan interaksi, dan menaikkan angka konversi.</p>
+                        <div class="w-full bg-slate-200 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+                            <div class="bg-brand-600 h-full rounded-full" style="width: 80%;"></div>
+                        </div>
+                    </div>
+                    <!-- Hard Skill Card 3 -->
+                    <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800/50 hover:shadow-lg transition-all-300">
+                        <div class="w-12 h-12 rounded-xl bg-blue-100 dark:bg-blue-950 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-4 text-xl">
+                            <i class="fas fa-share-nodes"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Pengelolaan Media Sosial</h4>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Menyusun strategi konten, jadwal unggahan harian, pemantauan analitik, serta interaksi audiens aktif.</p>
+                        <div class="w-full bg-slate-200 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+                            <div class="bg-brand-600 h-full rounded-full" style="width: 90%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Soft Skills Content -->
+            <div id="content-softskills" class="tab-content hidden transition-all duration-300">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Soft Skill Card 1 -->
+                    <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800/50 hover:shadow-lg transition-all-300">
+                        <div class="w-12 h-12 rounded-xl bg-purple-100 dark:bg-purple-950 text-purple-600 dark:text-purple-400 flex items-center justify-center mb-4 text-xl">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Komunikasi Efektif</h4>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Kemampuan mendengar secara aktif dan berdiskusi secara taktis untuk membangun relasi profesional.</p>
+                        <div class="w-full bg-slate-200 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+                            <div class="bg-brand-600 h-full rounded-full" style="width: 95%;"></div>
+                        </div>
+                    </div>
+                    <!-- Soft Skill Card 2 -->
+                    <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800/50 hover:shadow-lg transition-all-300">
+                        <div class="w-12 h-12 rounded-xl bg-pink-100 dark:bg-pink-950 text-pink-600 dark:text-pink-400 flex items-center justify-center mb-4 text-xl">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Kreativitas Tinggi</h4>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Hobi mencari sudut pandang baru yang orisinal dalam melahirkan ide-ide konsep visual dan visualisasi.</p>
+                        <div class="w-full bg-slate-200 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+                            <div class="bg-brand-600 h-full rounded-full" style="width: 88%;"></div>
+                        </div>
+                    </div>
+                    <!-- Soft Skill Card 3 -->
+                    <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800/50 hover:shadow-lg transition-all-300">
+                        <div class="w-12 h-12 rounded-xl bg-teal-100 dark:bg-teal-950 text-teal-600 dark:text-teal-400 flex items-center justify-center mb-4 text-xl">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Kerjasama Tim</h4>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Menghargai keragaman opini kerja, berkoordinasi secara produktif demi keselarasan tujuan bersama.</p>
+                        <div class="w-full bg-slate-200 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+                            <div class="bg-brand-600 h-full rounded-full" style="width: 92%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Software Content -->
+            <div id="content-software" class="tab-content hidden transition-all duration-300">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Tool Card 1 -->
+                    <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800/50 hover:shadow-lg transition-all-300">
+                        <div class="w-12 h-12 rounded-xl bg-blue-100 dark:bg-blue-950 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-4 text-xl">
+                            <i class="fas fa-file-word"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Microsoft Word / Office</h4>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Sangat cakap mengolah proposal, laporan bulanan, perencanaan, serta penulisan dokumen digital teratur.</p>
+                        <div class="w-full bg-slate-200 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+                            <div class="bg-brand-600 h-full rounded-full" style="width: 95%;"></div>
+                        </div>
+                    </div>
+                    <!-- Tool Card 2 -->
+                    <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800/50 hover:shadow-lg transition-all-300">
+                        <div class="w-12 h-12 rounded-xl bg-sky-100 dark:bg-sky-950 text-sky-600 dark:text-sky-400 flex items-center justify-center mb-4 text-xl">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Adobe Photoshop</h4>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Melakukan penyuntingan grafis visual dasar, pemotongan latar, pengaturan kontras warna untuk materi iklan digital.</p>
+                        <div class="w-full bg-slate-200 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+                            <div class="bg-brand-600 h-full rounded-full" style="width: 75%;"></div>
+                        </div>
+                    </div>
+                    <!-- Tool Card 3 -->
+                    <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800/50 hover:shadow-lg transition-all-300">
+                        <div class="w-12 h-12 rounded-xl bg-green-100 dark:bg-green-950 text-green-600 dark:text-green-400 flex items-center justify-center mb-4 text-xl">
+                            <i class="fas fa-bezier-curve"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-2">CorelDraw</h4>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Pembuatan layout pamflet, brosur digital penjualan toko fisik, serta desain logo representatif minimalis.</p>
+                        <div class="w-full bg-slate-200 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+                            <div class="bg-brand-600 h-full rounded-full" style="width: 70%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Language Proficiency sub-section -->
+            <div class="mt-16 bg-slate-50 dark:bg-slate-900 rounded-3xl p-8 border border-slate-200/50 dark:border-slate-800/50">
+                <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-6 text-center">Kemampuan Bahasa</h4>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-2xl mx-auto">
+                    <!-- Indonesia -->
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-sm">Bahasa Indonesia</span>
+                            <span class="text-xs font-bold text-brand-600 dark:text-brand-500">Aktif (Utama)</span>
+                        </div>
+                        <div class="w-full bg-slate-200 dark:bg-slate-800 h-2.5 rounded-full overflow-hidden">
+                            <div class="bg-brand-600 h-full rounded-full" style="width: 100%;"></div>
+                        </div>
+                    </div>
+                    <!-- English -->
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-sm">Bahasa Inggris</span>
+                            <span class="text-xs font-bold text-slate-400">Pasif</span>
+                        </div>
+                        <div class="w-full bg-slate-200 dark:bg-slate-800 h-2.5 rounded-full overflow-hidden">
+                            <div class="bg-slate-400 dark:bg-slate-600 h-full rounded-full" style="width: 45%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Download CV Section -->
+    <section id="download-cv" class="py-24 bg-gradient-to-br from-slate-100 to-slate-50 dark:from-darkBg dark:to-slate-900/20 border-t border-b border-slate-200/50 dark:border-slate-800/50 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Visual mock of CV card (Left) -->
+                <div class="lg:col-span-5 flex justify-center order-2 lg:order-1">
+                    <div class="relative w-full max-w-sm bg-white dark:bg-darkCard p-8 rounded-3xl shadow-xl border border-slate-200/40 dark:border-slate-800/60 transform rotate-1 hover:rotate-0 transition-transform duration-300">
+                        <div class="flex items-center gap-4 border-b border-slate-100 dark:border-slate-800 pb-6 mb-6">
+                            <div class="w-12 h-12 rounded-xl bg-brand-600 text-white flex items-center justify-center font-bold text-lg shadow-md shadow-brand-500/20">
+                                <i class="fas fa-file-pdf"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-900 dark:text-white text-base">cv_kayla.pdf</h4>
+                                <p class="text-xs text-slate-400">Berkas Curriculum Vitae • PDF</p>
+                            </div>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="h-4 bg-slate-100 dark:bg-slate-800 rounded-md w-3/4"></div>
+                            <div class="h-3 bg-slate-100 dark:bg-slate-800 rounded-md w-1/2"></div>
+                            <div class="space-y-2 pt-2">
+                                <div class="h-2 bg-slate-50 dark:bg-slate-900 rounded w-full"></div>
+                                <div class="h-2 bg-slate-50 dark:bg-slate-900 rounded w-full"></div>
+                                <div class="h-2 bg-slate-50 dark:bg-slate-900 rounded w-5/6"></div>
+                            </div>
+                            <div class="border-t border-slate-100 dark:border-slate-800 pt-4 flex gap-2">
+                                <span class="px-2 py-1 bg-brand-50 dark:bg-brand-950/40 text-[10px] font-bold text-brand-600 dark:text-brand-400 rounded">SMK Turen</span>
+                                <span class="px-2 py-1 bg-brand-50 dark:bg-brand-950/40 text-[10px] font-bold text-brand-600 dark:text-brand-400 rounded">Bisnis Digital</span>
+                            </div>
+                        </div>
+                        <!-- Floating Badge -->
+                        <div class="absolute -top-3 -right-3 bg-brand-600 text-white font-bold text-xs px-3 py-1.5 rounded-full shadow-lg flex items-center gap-1.5">
+                            <i class="fas fa-check-circle"></i> Ready to Print
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content & Download trigger (Right) -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left order-1 lg:order-2">
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-500">Unduh CV Resmi</h2>
+                    <h3 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white leading-tight">Simpan Riwayat Hidup Saya</h3>
+                    <p class="text-slate-600 dark:text-slate-300 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                        Unduh salinan berkas Curriculum Vitae resmi saya dalam format PDF siap cetak. Berkas ini merangkum secara profesional seluruh kompetensi bisnis digital, riwayat akademis, serta pengalaman praktek kerja lapangan saya di Transmart Malang.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="cv kayla.pdf" download="CV_Kayla_Dara_Felicia.pdf" class="w-full sm:w-auto px-8 py-4 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl text-center shadow-lg shadow-brand-600/30 transition-all duration-300 hover:-translate-y-1 flex items-center justify-center gap-3">
+                            <i class="fas fa-file-pdf text-xl"></i> Unduh Berkas PDF
+                        </a>
+                        <a href="#kontak" class="w-full sm:w-auto px-8 py-4 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-800 dark:text-white font-bold rounded-xl text-center border border-slate-200 dark:border-slate-700 transition-all-300 hover:-translate-y-1">
+                            Hubungi Kontak Langsung
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / Kontak Section -->
+    <section id="kontak" class="py-24 bg-slate-50 dark:bg-darkBg transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-500 mb-3">Hubungi Saya</h2>
+                <p class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">Ada Rencana Bisnis atau Kolaborasi?</p>
+                <div class="w-16 h-1.5 bg-brand-600 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                <!-- Info Cards (Left) -->
+                <div class="lg:col-span-5 space-y-6">
+                    <h3 class="text-2xl font-bold text-slate-900 dark:text-white">Mari Berdiskusi</h3>
+                    <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Silakan hubungi saya melalui jalur resmi kontak di bawah ini, atau gunakan form pesan cepat di samping. Saya siap menanggapi pesan Anda segera!
+                    </p>
+
+                    <div class="space-y-4 pt-4">
+                        <!-- Card 1: WhatsApp -->
+                        <a href="https://wa.me/6281359137379" target="_blank" class="flex items-center gap-4 p-4 rounded-2xl bg-white dark:bg-darkCard border border-slate-200/50 dark:border-slate-800/50 hover:shadow-md hover:scale-[1.01] transition-all-300">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-100 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xl">
+                                <i class="fab fa-whatsapp"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-semibold text-slate-400">WhatsApp Aktif</p>
+                                <p class="text-sm font-bold text-slate-800 dark:text-white">0813-5913-7379</p>
+                            </div>
+                        </a>
+                        
+                        <!-- Card 2: Email -->
+                        <a href="mailto:darafelicia36@gmail.com" class="flex items-center gap-4 p-4 rounded-2xl bg-white dark:bg-darkCard border border-slate-200/50 dark:border-slate-800/50 hover:shadow-md hover:scale-[1.01] transition-all-300">
+                            <div class="w-12 h-12 rounded-xl bg-red-100 dark:bg-red-950/40 text-red-600 dark:text-red-400 flex items-center justify-center text-lg">
+                                <i class="far fa-envelope"></i>
+                            </div>
+                            <div class="truncate">
+                                <p class="text-xs font-semibold text-slate-400">Surel Surat Elektronik</p>
+                                <p class="text-sm font-bold text-slate-800 dark:text-white truncate">darafelicia36@gmail.com</p>
+                            </div>
+                        </a>
+
+                        <!-- Card 3: Instagram -->
+                        <a href="https://instagram.com/kailexoo" target="_blank" class="flex items-center gap-4 p-4 rounded-2xl bg-white dark:bg-darkCard border border-slate-200/50 dark:border-slate-800/50 hover:shadow-md hover:scale-[1.01] transition-all-300">
+                            <div class="w-12 h-12 rounded-xl bg-purple-100 dark:bg-purple-950/40 text-purple-600 dark:text-purple-400 flex items-center justify-center text-lg">
+                                <i class="fab fa-instagram"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-semibold text-slate-400">Media Sosial Instagram</p>
+                                <p class="text-sm font-bold text-slate-800 dark:text-white">@kailexoo</p>
+                            </div>
+                        </a>
+
+                        <!-- Card 4: Location -->
+                        <div class="flex items-center gap-4 p-4 rounded-2xl bg-white dark:bg-darkCard border border-slate-200/50 dark:border-slate-800/50">
+                            <div class="w-12 h-12 rounded-xl bg-blue-100 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 flex items-center justify-center text-lg">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-semibold text-slate-400">Alamat Rumah Domisili</p>
+                                <p class="text-sm font-bold text-slate-800 dark:text-white">Desa Tanggung, Kec. Turen</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form (Right) -->
+                <div class="lg:col-span-7">
+                    <div class="bg-white dark:bg-darkCard rounded-3xl p-8 border border-slate-200/50 dark:border-slate-800/50 shadow-sm">
+                        <h4 class="text-xl font-bold text-slate-900 dark:text-white mb-6">Kirim Pesan Cepat</h4>
+                        
+                        <form id="contactForm" onsubmit="handleFormSubmit(event)" class="space-y-6">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Nama Lengkap</label>
+                                    <input type="text" id="form-name" required class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl focus:outline-none focus:border-brand-600 text-sm font-semibold transition-colors">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Alamat Email</label>
+                                    <input type="email" id="form-email" required class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl focus:outline-none focus:border-brand-600 text-sm font-semibold transition-colors">
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Subjek Pesan</label>
+                                <input type="text" id="form-subject" required class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl focus:outline-none focus:border-brand-600 text-sm font-semibold transition-colors">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Tulis Pesan Anda</label>
+                                <textarea id="form-message" rows="5" required class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl focus:outline-none focus:border-brand-600 text-sm font-semibold transition-colors"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full py-4 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl shadow-lg shadow-brand-600/20 transition-all duration-300 hover:-translate-y-0.5">
+                                Kirim Pesan <i class="far fa-paper-plane ml-2"></i>
+                            </button>
+                        </form>
+                        
+                        <!-- Form Success Status Message Box (Avoiding window alert) -->
+                        <div id="statusMessage" class="hidden mt-4 p-4 rounded-xl text-center text-sm font-semibold"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="bg-white dark:bg-darkCard border-t border-slate-200/60 dark:border-slate-800/60 py-12 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <!-- Branding -->
+                <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-full bg-brand-600 text-white flex items-center justify-center font-extrabold text-lg">K</span>
+                    <div>
+                        <p class="font-bold text-slate-900 dark:text-white text-base">Kayla Dara Felicia</p>
+                        <p class="text-xs text-slate-400 font-medium mt-0.5">&copy; 2026. All Rights Reserved.</p>
+                    </div>
+                </div>
+
+                <!-- Footer Navigation links -->
+                <div class="flex flex-wrap items-center justify-center gap-6">
+                    <a href="#home" class="text-sm font-semibold text-slate-500 hover:text-brand-600 dark:hover:text-brand-500">Beranda</a>
+                    <a href="#tentang" class="text-sm font-semibold text-slate-500 hover:text-brand-600 dark:hover:text-brand-500">Tentang Saya</a>
+                    <a href="#pendidikan" class="text-sm font-semibold text-slate-500 hover:text-brand-600 dark:hover:text-brand-500">Riwayat</a>
+                    <a href="#keahlian" class="text-sm font-semibold text-slate-500 hover:text-brand-600 dark:hover:text-brand-500">Keahlian</a>
+                    <a href="#kontak" class="text-sm font-semibold text-slate-500 hover:text-brand-600 dark:hover:text-brand-500">Kontak</a>
+                </div>
+
+                <!-- Socials Round Icons -->
+                <div class="flex items-center gap-3">
+                    <a href="https://wa.me/6281359137379" target="_blank" aria-label="WhatsApp" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-emerald-500 hover:text-white dark:hover:bg-emerald-600 flex items-center justify-center transition-all-300">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a href="https://instagram.com/kailexoo" target="_blank" aria-label="Instagram" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-purple-600 hover:text-white dark:hover:bg-purple-600 flex items-center justify-center transition-all-300">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="mailto:darafelicia36@gmail.com" aria-label="Email" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-red-500 hover:text-white dark:hover:bg-red-600 flex items-center justify-center transition-all-300">
+                        <i class="far fa-envelope"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
